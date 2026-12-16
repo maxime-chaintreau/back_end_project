@@ -15,6 +15,7 @@ composer install
 
 Configurer la base dans `.env` (ou `.env.local`) :
 
+// Si postgres :
 DATABASE_URL="postgresql://postgres@127.0.0.1:5432/back_end_projet?serverVersion=16&charset=utf8"
 
 Créer la base, les tables et les données de test :
