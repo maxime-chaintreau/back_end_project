@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use App\Service\DriverSuspension;
 
 class TeamController
 {
@@ -107,7 +108,8 @@ class TeamController
         EntityManagerInterface $entityManager,
         ValidatorInterface $validator,
         LoggerInterface $logger,
-        Request $request
+        Request $request,
+        DriverSuspension $driverSuspension
     ): Response {
         try {
             $body = json_decode($request->getContent(), true);
@@ -146,6 +148,8 @@ class TeamController
                     return $this->json(['error' => 'Only ' . $driver->getLicensePoints() . ' points left on this license'], 409);
                 }
                 $driver->setLicensePoints($driver->getLicensePoints() - $infraction->getPenaltyPoints());
+
+                $driverSuspension->checkSuspension($driver);
             }
 
             $entityManager->persist($infraction);
