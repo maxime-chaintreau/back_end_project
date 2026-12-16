@@ -15,6 +15,23 @@ class DriverRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Driver::class);
     }
+    
+    public function findStartersWithTeam(): array
+    {
+        $entityManager = $this->getEntityManager();
+
+        $query = $entityManager->createQuery(
+            'SELECT d, t, e
+            FROM App\Entity\Driver d
+            INNER JOIN d.team t
+            INNER JOIN t.engine e
+            WHERE d.starter = :starter
+            ORDER BY t.name ASC, d.lastName ASC'
+        )
+            ->setParameter('starter', true);
+
+        return $query->getResult();
+    }
 
 //    /**
 //     * @return Driver[] Returns an array of Driver objects
