@@ -72,14 +72,14 @@ class Infraction
         return $this;
     }
 
-    public function getOccuredAt(): ?\DateTime
+    public function getOccurredAt(): ?\DateTime
     {
-        return $this->occuredAt;
+        return $this->occurredAt;
     }
 
-    public function setOccuredAt(\DateTime $occuredAt): static
+    public function setOccurredAt(\DateTime $occurredAt): static
     {
-        $this->occuredAt = $occuredAt;
+        $this->occurredAt = $occurredAt;
 
         return $this;
     }
@@ -89,7 +89,7 @@ class Infraction
         return $this->penaltyPoints;
     }
 
-    public function setPenaltyPoints(int $penaltyPoints): static
+    public function setPenaltyPoints(?int $penaltyPoints): static
     {
         $this->penaltyPoints = $penaltyPoints;
 
