@@ -30,3 +30,17 @@ php bin/console lexik:jwt:generate-keypair
 Lancer le serveur :
 
 symfony server:start
+
+L'API est disponible sur `http://127.0.0.1:8000/api`.
+
+## Comptes de test (fixtures)
+
+| Username | Password | Rôle       |
+| -------- | -------- | ---------- |
+| admin    | admin    | ROLE_ADMIN |
+| user     | user     | ROLE_USER  |
+
+## Authentification
+
+1. `POST /api/login_check` avec `{"username": "admin", "password": "admin"}` renvoie `{"token": "..."}`
+2. Envoyer le token sur toutes les autres routes : `Authorization: Bearer <token>`
